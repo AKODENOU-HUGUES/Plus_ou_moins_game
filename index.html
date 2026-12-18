@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu du Plus ou Moins - V2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="conteneur">
+
+    <h1>🎯 Le Plus ou Moins</h1>
+
+    <!-- ============================================= -->
+    <!-- ECRAN 1 : CONFIGURATION DE LA PARTIE           -->
+    <!-- ============================================= -->
+    <section id="ecran-configuration" class="ecran">
+
+      <h2>1. Choisis le niveau</h2>
+      <div class="choix-niveau">
+        <label class="carte-radio">
+          <input type="radio" name="niveau" value="facile" checked>
+          <span>Facile <small>(0 à 100)</small></span>
+        </label>
+        <label class="carte-radio">
+          <input type="radio" name="niveau" value="moyen">
+          <span>Moyen <small>(0 à 500)</small></span>
+        </label>
+        <label class="carte-radio">
+          <input type="radio" name="niveau" value="difficile">
+          <span>Difficile <small>(0 à 1000)</small></span>
+        </label>
+      </div>
+
+      <h2>2. Choisis le mode</h2>
+      <div class="choix-niveau">
+        <label class="carte-radio">
+          <input type="radio" name="mode" value="solo" checked>
+          <span>Solo</span>
+        </label>
+        <label class="carte-radio">
+          <input type="radio" name="mode" value="multi">
+          <span>Multijoueur</span>
+        </label>
+      </div>
+
+      <!-- Champ qui n'apparaît que si le mode multijoueur est choisi -->
+      <div id="zone-nb-joueurs" class="cachee">
+        <label for="nb-joueurs">Nombre de joueurs (2 à 6) :</label>
+        <input type="number" id="nb-joueurs" min="2" max="6" value="2">
+      </div>
+
+      <!-- Zone où les champs "Nom du joueur" seront générés par le JS -->
+      <div id="zone-noms-joueurs"></div>
+
+      <button id="bouton-demarrer" class="bouton-principal">Démarrer la partie ▶</button>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ECRAN 2 : LA PARTIE EN COURS                   -->
+    <!-- ============================================= -->
+    <section id="ecran-jeu" class="ecran cachee">
+
+      <p id="tour-joueur" class="tour-joueur"></p>
+      <p class="consigne">Trouve le nombre mystère entre <span id="borne-min">0</span> et <span id="borne-max">100</span></p>
+
+      <form id="formulaire-tentative">
+        <input type="number" id="saisie-nombre" placeholder="Ton nombre..." autocomplete="off" required>
+        <button type="submit" class="bouton-principal">Valider</button>
+      </form>
+
+      <p id="indice" class="indice"></p>
+
+      <table id="tableau-scores">
+        <thead>
+          <tr><th>Joueur</th><th>Coups joués</th></tr>
+        </thead>
+        <tbody id="corps-tableau-scores"></tbody>
+      </table>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ECRAN 3 : VICTOIRE / FIN DE PARTIE             -->
+    <!-- ============================================= -->
+    <section id="ecran-victoire" class="ecran cachee">
+      <h2 id="message-victoire"></h2>
+      <button id="bouton-rejouer" class="bouton-principal">🔄 Rejouer</button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
